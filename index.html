@@ -34,7 +34,7 @@ button{cursor:pointer;font:inherit}.nav button,.linkbtn{border:0;background:none
 </aside></div></div><div id="modal"></div>
 <script>
 /* Поменяйте пароль администратора перед публикацией. */
-const ADMIN_PASSWORD = "Koca2626";
+const ADMIN_PASSWORD = "CHANGE_ME_123";
 const KEY = "koca_forum_data_v1", VISITOR_KEY = "koca_forum_visitor_v1";
 let isAdmin=false, forumId=null, topicId=null;
 const $=id=>document.getElementById(id);
@@ -43,7 +43,7 @@ const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
 function data(){let d;try{d=JSON.parse(localStorage.getItem(KEY)||"null")}catch{}if(!d||!Array.isArray(d.categories)){d={categories:[
 {id:uid(),title:"Важные ссылки",forums:[{id:uid(),title:"Мы ВКонтакте",description:"Официальные ресурсы проекта",replies:true,topics:[]},{id:uid(),title:"Правила игры и форума",description:"Правила и полезная информация",replies:false,topics:[]}]},
 {id:uid(),title:"Технический раздел",forums:[{id:uid(),title:"Недоработки карты и объектов",description:"Сообщения о проблемах игрового мира",replies:true,topics:[]},{id:uid(),title:"Недоработки сайта/форума/лаунчера",description:"Техническая поддержка",replies:true,topics:[]}]},
-{id:uid(),title:"Раздел игровых серверов",forums:["Сервер 1"].map(n=>({id:uid(),title:n,description:"Раздел сервера "+n,replies:true,topics:[]}))},
+{id:uid(),title:"Раздел игровых серверов",forums:["RED","YELLOW","GREEN","AZURE","SILVER","ROSE","BLACK","SKY"].map(n=>({id:uid(),title:n,description:"Раздел сервера "+n,replies:true,topics:[]}))},
 {id:uid(),title:"Раздел жалоб",forums:[{id:uid(),title:"Жалобы",description:"Жалобы и обращения",replies:true,topics:[]}]},
 {id:uid(),title:"Остальное",forums:[{id:uid(),title:"Вопросы и ответы (F.A.Q.)",description:"",replies:true,topics:[]},{id:uid(),title:"Курилка",description:"",replies:true,topics:[]}]},
 {id:uid(),title:"Государственные организации",forums:["Законодательство","Правительство","Федеральная служба безопасности","Федеральная служба исполнения наказаний","Полиция","Единая служба спасения","Воинская часть"].map(n=>({id:uid(),title:n,description:"",replies:true,topics:[]}))}
