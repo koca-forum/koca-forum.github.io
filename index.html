@@ -1,81 +1,192 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Форум — KOCA PROJECT</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Форум онлайн-игры – KOCA PROJECT</title>
 <style>
-:root{--bg:#f2f3f5;--card:#fff;--text:#30343b;--muted:#7b818a;--line:#e8eaee;--blue:#2878d0;--green:#07852d;--red:#b72c2c}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,Helvetica,sans-serif}
-header{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(calc((100% - 1240px)/2),18px);position:sticky;top:0;z-index:5}
-.brand{font-size:20px;font-weight:bold;color:#252b32;text-decoration:none}.nav{display:flex;gap:12px;align-items:center}
-button{cursor:pointer;font:inherit}.nav button,.linkbtn{border:0;background:none;color:#555}
-.wrap{max-width:1240px;margin:34px auto;padding:0 12px}.headline{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.headline h1{font-size:25px;font-weight:500;margin:0}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 275px;gap:30px}.panel,.sidebox{background:#fff;margin-bottom:24px;border-radius:3px;box-shadow:0 1px 3px #00000008}
-.panel-title{padding:22px;border-bottom:1px solid var(--line);font-size:18px}.item{display:grid;grid-template-columns:52px minmax(0,1fr) 90px 210px;gap:16px;align-items:center;padding:18px 22px;border-bottom:1px solid #f0f1f3;min-height:84px}
-.round{width:48px;height:48px;border-radius:50%;background:#eef1f4;display:grid;place-items:center;color:#9299a1;font-size:22px}.item-name{font-size:17px;font-weight:600;cursor:pointer}.item-name:hover,.topicrow h3:hover{color:var(--blue)}.sub{font-size:13px;color:var(--muted);margin-top:5px}.stats{font-size:12px;color:#8a9098}.stats b{display:block;color:#444;font-size:14px;font-weight:500;margin-top:3px}.last{font-size:13px;color:#777}
-.sidebox h3{margin:0;padding:22px;border-bottom:1px solid var(--line);font-size:18px;font-weight:500}.sidecontent{padding:18px 22px;font-size:13px;line-height:1.55;color:#555}
-.primary{background:var(--blue);border:0;border-radius:4px;padding:10px 15px;color:white}.secondary{background:#f1f3f5;border:1px solid #e1e4e8;border-radius:4px;padding:9px 13px;color:#444}.danger{background:#fff0f0;border:1px solid #efcccc;color:var(--red);border-radius:4px;padding:8px 11px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}.hidden{display:none!important}.crumb{color:var(--muted);font-size:14px;margin-bottom:16px;cursor:pointer}
-.topicrow{padding:17px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px}.topicrow h3{margin:0 0 7px;font-size:16px;cursor:pointer}.topicrow p{margin:0;color:var(--muted);font-size:13px}
-.post{padding:20px 22px;border-bottom:1px solid var(--line)}.posthead{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:12px}.postbody{white-space:pre-wrap;line-height:1.55;overflow-wrap:anywhere}
-.form{display:grid;gap:12px;padding:20px}.form input,.form textarea,.form select{width:100%;padding:11px;border:1px solid #dfe3e8;border-radius:4px;font:inherit}.form textarea{min-height:110px;resize:vertical}.modal{position:fixed;inset:0;background:#0007;display:grid;place-items:center;z-index:10;padding:15px}.modalbox{background:#fff;border-radius:6px;width:min(470px,100%);max-height:90vh;overflow:auto}.modalhead{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;font-weight:bold}
-.adminbar{padding:15px 20px;background:#f8fbff;border-bottom:1px solid #e4edf8;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.notice{padding:12px 15px;background:#fff8df;border:1px solid #f0e2a8;border-radius:4px;margin:15px 20px;font-size:13px;color:#66551b}.empty{padding:30px;text-align:center;color:#8a9098}.tag{display:inline-block;background:var(--green);color:white;padding:3px 6px;border-radius:3px;font-size:11px;margin-right:5px}.tag.lock{background:#777}
-@media(max-width:850px){.layout{grid-template-columns:1fr}.side{display:grid;grid-template-columns:1fr 1fr;gap:12px}.item{grid-template-columns:44px minmax(0,1fr) 65px}.item .last{display:none}.round{width:40px;height:40px}}
-@media(max-width:560px){header{padding:0 13px}.brand{font-size:17px}.wrap{margin:22px auto}.headline h1{font-size:20px}.item{padding:14px 12px;gap:10px;grid-template-columns:38px minmax(0,1fr) 50px}.item-name{font-size:15px}.side{display:block}}
-</style></head>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f4f4;font-family:Roboto,Arial,sans-serif;color:#222}
+a{color:inherit;text-decoration:none;cursor:pointer}
+header{background:#fff;box-shadow:0 2px 8px #0002;padding:0 14px;display:flex;gap:26px;align-items:center;height:62px;font-size:17px}
+header .sp{flex:1}
+header span{cursor:pointer}
+main{max-width:1280px;margin:0 auto;padding:20px 12px;display:flex;gap:30px;align-items:flex-start}
+.col{flex:1;min-width:0}
+aside{width:275px;flex:none}
+h1{font-weight:400;font-size:26px;margin:20px 0 22px}
+.card{background:#fff;box-shadow:0 1px 6px #0001;margin-bottom:26px}
+.card>h2{margin:0;padding:22px 22px;font-size:18px;font-weight:400;border-bottom:1px solid #eee}
+.row{display:flex;align-items:center;gap:20px;padding:16px 22px;border-bottom:1px solid #eee}
+.row:last-child{border:0}
+.ic{width:49px;height:49px;border-radius:50%;background:#f1f1f1;display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.nm{flex:1;min-width:0;font-size:18px;font-weight:700}
+.nm.lock{color:#555}
+.nm small{display:block;font-weight:400;font-size:13px;color:#777;margin-top:2px}
+.st{width:90px;font-size:15px}
+.st small{display:block;font-size:11px;color:#777}
+.last{width:230px;font-size:13px;color:#555;overflow:hidden}
+.badge{display:inline-block;color:#fff;font-weight:700;font-size:12px;padding:1px 5px;border-radius:3px;background:green}
+.b2{background:#0000e0}.b3{background:#b00}
+.adm{font-size:12px;color:#06c;margin-left:6px;cursor:pointer;font-weight:400}
+.btn{background:#2a6ebb;color:#fff;border:0;padding:9px 16px;border-radius:4px;cursor:pointer;font-size:14px}
+.btn.g{background:#ddd;color:#222}
+.bar{padding:14px 22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.crumb{font-size:14px;color:#777;margin-bottom:10px}
+.post{display:flex;gap:16px;padding:18px 22px;border-bottom:1px solid #eee}
+.post .u{width:130px;flex:none;font-weight:700;font-size:14px}
+.post .u small{display:block;font-weight:400;color:#888}
+.post .t{white-space:pre-wrap;word-break:break-word;flex:1}
+textarea,input{width:100%;font:inherit;padding:10px;border:1px solid #ccc;border-radius:4px}
+.form{padding:18px 22px}
+.side{font-size:14px;line-height:1.5}
+.side .in{padding:18px 22px}
+.rec{padding:12px 22px;border-bottom:1px solid #eee;font-size:14px}
+.rec b{display:block;font-size:15px}
+.rec span{color:#777;font-size:13px}
+.adminbar{background:#fff3cd;padding:8px 14px;text-align:center;font-size:14px}
+.empty{padding:22px;color:#777}
+@media(max-width:850px){main{flex-direction:column}aside{width:100%}.st,.last{display:none}.post{flex-direction:column;gap:6px}.post .u{width:auto}}
+</style>
+</head>
 <body>
-<header><a class="brand" href="#" onclick="home();return false">KOCA PROJECT</a><nav class="nav"><button onclick="adminEntry()">⚙ Администратор</button><button id="logoutBtn" class="hidden" onclick="logout()">Выйти</button></nav></header>
-<div class="wrap"><div class="headline"><h1>Форум онлайн-игры — KOCA PROJECT</h1><button class="secondary" onclick="home()">⌂ Главная</button></div>
-<div id="adminPanel" class="panel hidden"><div class="adminbar"><b>Панель администратора</b><div class="actions"><button class="primary" onclick="addCategory()">+ Категория</button><button class="primary" onclick="addForum()">+ Раздел</button></div></div></div>
-<div class="layout"><main id="main"></main><aside class="side">
-<div class="sidebox"><h3>Пользователи онлайн</h3><div class="sidecontent" id="online">Гости форума</div></div>
-<div class="sidebox"><h3>Информация</h3><div class="sidecontent" id="info">Регистрация не требуется. Пишите под именем «Пользователь №…».</div></div>
-<div class="sidebox"><h3>Статистика</h3><div class="sidecontent" id="stats"></div></div>
-</aside></div></div><div id="modal"></div>
 <script>
-/* Поменяйте пароль администратора перед публикацией. */
-const ADMIN_PASSWORD = "CHANGE_ME_123";
-const KEY = "koca_forum_data_v1", VISITOR_KEY = "koca_forum_visitor_v1";
-let isAdmin=false, forumId=null, topicId=null;
-const $=id=>document.getElementById(id);
-const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Math.random().toString(36).slice(2)+Date.now().toString(36);
-function data(){let d;try{d=JSON.parse(localStorage.getItem(KEY)||"null")}catch{}if(!d||!Array.isArray(d.categories)){d={categories:[
-{id:uid(),title:"Важные ссылки",forums:[{id:uid(),title:"Мы ВКонтакте",description:"Официальные ресурсы проекта",replies:true,topics:[]},{id:uid(),title:"Правила игры и форума",description:"Правила и полезная информация",replies:false,topics:[]}]},
-{id:uid(),title:"Технический раздел",forums:[{id:uid(),title:"Недоработки карты и объектов",description:"Сообщения о проблемах игрового мира",replies:true,topics:[]},{id:uid(),title:"Недоработки сайта/форума/лаунчера",description:"Техническая поддержка",replies:true,topics:[]}]},
-{id:uid(),title:"Раздел игровых серверов",forums:["RED","YELLOW","GREEN","AZURE","SILVER","ROSE","BLACK","SKY"].map(n=>({id:uid(),title:n,description:"Раздел сервера "+n,replies:true,topics:[]}))},
-{id:uid(),title:"Раздел жалоб",forums:[{id:uid(),title:"Жалобы",description:"Жалобы и обращения",replies:true,topics:[]}]},
-{id:uid(),title:"Остальное",forums:[{id:uid(),title:"Вопросы и ответы (F.A.Q.)",description:"",replies:true,topics:[]},{id:uid(),title:"Курилка",description:"",replies:true,topics:[]}]},
-{id:uid(),title:"Государственные организации",forums:["Законодательство","Правительство","Федеральная служба безопасности","Федеральная служба исполнения наказаний","Полиция","Единая служба спасения","Воинская часть"].map(n=>({id:uid(),title:n,description:"",replies:true,topics:[]}))}
-]};save(d)}return d}
-function save(d){localStorage.setItem(KEY,JSON.stringify(d));renderStats()}
-function visitor(){let n=localStorage.getItem(VISITOR_KEY);if(!n){n=String(Math.floor(Math.random()*90000)+10000);localStorage.setItem(VISITOR_KEY,n)}return n}
-function renderStats(){let d=data(),forums=d.categories.reduce((a,c)=>a+c.forums.length,0),topics=d.categories.reduce((a,c)=>a+c.forums.reduce((b,f)=>b+f.topics.length,0),0),posts=d.categories.reduce((a,c)=>a+c.forums.reduce((b,f)=>b+f.topics.reduce((x,t)=>x+t.posts.length,0),0),0);$('stats').textContent=`Разделов: ${forums} · Тем: ${topics} · Сообщений: ${posts}`}
-function getForum(id){for(let c of data().categories){let f=c.forums.find(x=>x.id===id);if(f)return f}return null}
-function getTopic(){let f=getForum(forumId);return f?.topics.find(t=>t.id===topicId)}
-function home(){forumId=null;topicId=null;renderHome()}
-function renderHome(){let d=data(),h="";d.categories.forEach(c=>{h+=`<section class="panel"><div class="panel-title">${esc(c.title)} ${isAdmin?`<button class="secondary" onclick="renameCategory('${c.id}')">Изменить</button> <button class="danger" onclick="deleteCategory('${c.id}')">Удалить</button>`:""}</div>`;c.forums.forEach(f=>{h+=`<div class="item"><div class="round">⚑</div><div><div class="item-name" onclick="openForum('${f.id}')">${esc(f.title)}</div><div class="sub">${esc(f.description)}</div></div><div class="stats">Темы<b>${f.topics.length}</b></div><div class="last">${f.replies?'<span class="tag">ОТКРЫТО</span>':'<span class="tag lock">ЗАКРЫТО</span>'}${isAdmin?`<button class="secondary" onclick="toggleReplies('${f.id}')">${f.replies?'Запретить':'Разрешить'} ответы</button> <button class="secondary" onclick="editForum('${f.id}')">✎</button> <button class="danger" onclick="deleteForum('${f.id}')">×</button>`:""}</div></div>`});h+="</section>"});$('main').innerHTML=h;renderStats();$('adminPanel').classList.toggle('hidden',!isAdmin);$('logoutBtn').classList.toggle('hidden',!isAdmin)}
-function openForum(id){forumId=id;topicId=null;let f=getForum(id);if(!f)return;let h=`<div class="crumb" onclick="home()">← Все разделы</div><section class="panel"><div class="panel-title">${esc(f.title)}<div class="sub">${esc(f.description)}</div></div>${isAdmin?`<div class="adminbar"><button class="secondary" onclick="toggleReplies('${id}')">${f.replies?'Запретить ответы':'Разрешить ответы'}</button><span>${f.replies?'Ответы разрешены':'Ответы запрещены'}</span></div>`:""}${f.replies?`<div class="adminbar"><button class="primary" onclick="newTopic()">+ Создать тему</button></div>`:""}${f.topics.slice().reverse().map(t=>`<div class="topicrow"><div><h3 onclick="openTopic('${t.id}')">${esc(t.title)}</h3><p>Автор: Пользователь №${t.author} · ${new Date(t.created).toLocaleString('ru-RU')}</p></div><div class="stats">Ответов<b>${Math.max(0,t.posts.length-1)}</b></div></div>`).join("")||'<div class="empty">Тем пока нет.</div>'}</section>`;$('main').innerHTML=h}
-function openTopic(id){topicId=id;let f=getForum(forumId),t=getTopic();if(!t)return;$('main').innerHTML=`<div class="crumb" onclick="openForum('${forumId}')">← ${esc(f.title)}</div><section class="panel"><div class="panel-title">${esc(t.title)}</div>${t.posts.map(p=>`<article class="post"><div class="posthead"><b>Пользователь №${p.author}</b><span>${new Date(p.created).toLocaleString('ru-RU')}</span></div><div class="postbody">${esc(p.body)}</div>${isAdmin?`<button class="danger" onclick="deletePost('${p.id}')">Удалить сообщение</button>`:""}</article>`).join("")}${f.replies?`<form class="form" onsubmit="reply(event)"><textarea id="replyText" required maxlength="5000" placeholder="Напишите ответ…"></textarea><button class="primary">Отправить ответ</button></form>`:'<div class="empty">Ответы в этом разделе запрещены администрацией.</div>'}${isAdmin?`<div class="adminbar"><button class="danger" onclick="deleteTopic('${t.id}')">Удалить тему</button></div>`:""}</section>`}
-function modal(title,body){$('modal').innerHTML=`<div class="modal" onclick="if(event.target===this)closeModal()"><div class="modalbox"><div class="modalhead">${title}<button class="linkbtn" onclick="closeModal()">✕</button></div>${body}</div></div>`}function closeModal(){$('modal').innerHTML=""}
-function adminEntry(){if(isAdmin)return;modal("Вход администратора",`<form class="form" onsubmit="loginAdmin(event)"><input id="adminPass" type="password" placeholder="Пароль администратора" required><button class="primary">Войти</button><div class="sub">Только администратор имеет доступ к редактированию форума.</div></form>`)}
-function loginAdmin(e){e.preventDefault();if($('adminPass').value!==ADMIN_PASSWORD){alert("Неверный пароль");return}isAdmin=true;closeModal();home()}
-function logout(){isAdmin=false;home()}
-function addCategory(){if(!isAdmin)return;modal("Новая категория",`<form class="form" onsubmit="saveCategory(event)"><input id="catName" placeholder="Название категории" required><button class="primary">Добавить</button></form>`)}
-function saveCategory(e){e.preventDefault();let d=data();d.categories.push({id:uid(),title:$('catName').value.trim(),forums:[]});save(d);closeModal();renderHome()}
-function renameCategory(id){let d=data(),c=d.categories.find(x=>x.id===id);modal("Изменить категорию",`<form class="form" onsubmit="event.preventDefault();cRename('${id}')"><input id="catName" value="${esc(c.title)}" required><button class="primary">Сохранить</button></form>`)}
-function cRename(id){let d=data(),c=d.categories.find(x=>x.id===id);c.title=$('catName').value.trim();save(d);closeModal();renderHome()}
-function deleteCategory(id){if(!confirm("Удалить категорию со всеми разделами и сообщениями?"))return;let d=data();d.categories=d.categories.filter(c=>c.id!==id);save(d);renderHome()}
-function addForum(){if(!isAdmin)return;let d=data();if(!d.categories.length){alert("Сначала создайте категорию");return}modal("Новый раздел",`<form class="form" onsubmit="saveForum(event)"><input id="forumName" placeholder="Название раздела" required><textarea id="forumDesc" placeholder="Описание раздела"></textarea><select id="category">${d.categories.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join("")}</select><label><input id="allowReplies" type="checkbox" checked style="width:auto"> Разрешить ответы</label><button class="primary">Создать</button></form>`)}
-function saveForum(e){e.preventDefault();let d=data(),c=d.categories.find(x=>x.id===$('category').value);c.forums.push({id:uid(),title:$('forumName').value.trim(),description:$('forumDesc').value.trim(),replies:$('allowReplies').checked,topics:[]});save(d);closeModal();renderHome()}
-function editForum(id){let f=getForum(id);modal("Настройки раздела",`<form class="form" onsubmit="saveForumEdit(event,'${id}')"><input id="forumName" value="${esc(f.title)}" required><textarea id="forumDesc">${esc(f.description)}</textarea><button class="primary">Сохранить</button></form>`)}
-function saveForumEdit(e,id){e.preventDefault();let d=data(),f=getForum(id);f.title=$('forumName').value.trim();f.description=$('forumDesc').value.trim();save(d);closeModal();renderHome()}
-function deleteForum(id){if(!confirm("Удалить раздел со всеми темами?"))return;let d=data();d.categories.forEach(c=>c.forums=c.forums.filter(f=>f.id!==id));save(d);renderHome()}
-function toggleReplies(id){if(!isAdmin)return;let d=data(),f=getForum(id);f.replies=!f.replies;save(d);forumId===id?openForum(id):renderHome()}
-function newTopic(){if(!getForum(forumId)?.replies)return;modal("Создать тему",`<form class="form" onsubmit="createTopic(event)"><input id="topicName" maxlength="120" placeholder="Название темы" required><textarea id="topicText" maxlength="5000" placeholder="Текст сообщения" required></textarea><button class="primary">Опубликовать</button></form>`)}
-function createTopic(e){e.preventDefault();let f=getForum(forumId),a=visitor(),t={id:uid(),title:$('topicName').value.trim(),author:a,created:Date.now(),posts:[{id:uid(),author:a,body:$('topicText').value.trim(),created:Date.now()}]};f.topics.push(t);save(data());closeModal();openForum(forumId)}
-function reply(e){e.preventDefault();let f=getForum(forumId);if(!f.replies)return;let t=getTopic();t.posts.push({id:uid(),author:visitor(),body:$('replyText').value.trim(),created:Date.now()});save(data());openTopic(topicId)}
-function deleteTopic(id){if(!confirm("Удалить тему?"))return;let f=getForum(forumId);f.topics=f.topics.filter(t=>t.id!==id);save(data());openForum(forumId)}
-function deletePost(id){if(!confirm("Удалить сообщение?"))return;let t=getTopic();t.posts=t.posts.filter(p=>p.id!==id);if(!t.posts.length){deleteTopic(t.id);return}save(data());openTopic(topicId)}
-$('online').textContent="Гости форума";$('info').textContent="Регистрация не требуется. Публикуйте темы и ответы под именем «Пользователь №…».";renderHome();
-</script></body></html>
+/* ===== НАСТРОЙКИ (см. инструкцию) ===== */
+const CONFIG = {
+  ADMIN_PASSWORD: "admin12345",   // пароль админа — ОБЯЗАТЕЛЬНО смени
+  DB_URL: ""                       // адрес Firebase Realtime Database, например "https://koca-forum-default-rtdb.firebaseio.com"
+};
+/* ====================================== */
+</script>
+<div id="app"></div>
+<script>
+const DEF={uc:0,cats:[
+{id:"c1",title:"Важные ссылки",forums:[
+ {id:"f1",name:"Мы ВКонтакте",icon:"🔗",locked:true,topics:[]},
+ {id:"f2",name:"Вики по игре",icon:"📖",locked:true,topics:[]},
+ {id:"f3",name:"Поддержка по игре",icon:"🛟",locked:true,topics:[]},
+ {id:"f4",name:"Правила игры и форума",icon:"📢",locked:true,topics:[{id:"t1",title:"Добро пожаловать на форум KOCA PROJECT",badge:1,author:"Администратор",date:Date.now(),posts:[{a:"Администратор",t:"Здесь будут правила и новости проекта KOCA PROJECT.",d:Date.now()}]}]}]},
+{id:"c2",title:"Технический раздел",forums:[
+ {id:"f5",name:"Правила данного раздела и технические правила игры",icon:"📢",locked:true,topics:[]},
+ {id:"f6",name:"Проблемы с донатом",icon:"📢",locked:false,topics:[]},
+ {id:"f7",name:"Недоработки игрового мода",icon:"📢",locked:false,topics:[]},
+ {id:"f8",name:"Недоработки транспортных средств",icon:"📢",locked:false,topics:[]},
+ {id:"f9",name:"Недоработки карты и объектов",icon:"📢",locked:false,topics:[]},
+ {id:"f10",name:"Восстановление доступа к аккаунту",icon:"📢",locked:false,topics:[]}]},
+{id:"c3",title:"Раздел игровых серверов",forums:["RED","YELLOW","GREEN","AZURE","SILVER","ROSE","BLACK","SKY","TITAN"].map((n,i)=>({id:"s"+i,name:n,icon:"📢",locked:false,topics:[]}))},
+{id:"c4",title:"Раздел жалоб",forums:[{id:"j1",name:"Жалобы",icon:"📢",locked:false,topics:[]}]},
+{id:"c5",title:"Остальное",forums:[
+ {id:"o1",name:"Вопросы и ответы (F.A.Q.)",icon:"📢",locked:false,topics:[]},
+ {id:"o2",name:"Курилка",icon:"📢",locked:false,topics:[]}]},
+{id:"c6",title:"Государственные организации",forums:["Законодательство","Правительство","Федеральная служба безопасности","Федеральная служба исполнения наказаний","Полиция","Единая служба спасения","Воинская часть","Нижегородский областной суд"].map((n,i)=>({id:"g"+i,name:n,icon:"📢",locked:false,topics:[]}))}
+]};
+const BADGES=[["ОТКРЫТО",""],["ЗАКРЕПЛЕНО","b2"],["ЗАКРЫТО","b3"]]; // badge: 0 открыто,1 закреплено,2 закрыто
+const DB=CONFIG.DB_URL.replace(/\/$/,"");
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const fmt=t=>new Date(t).toLocaleString("ru",{day:"numeric",month:"short",year:"numeric",hour:"2-digit",minute:"2-digit"});
+let D=null, admin=localStorage.getItem("koca_admin")==="1";
+
+function norm(d){d=d||{};d.uc=d.uc||0;d.cats=d.cats||[];
+ d.cats.forEach(c=>{c.forums=c.forums||[];c.forums.forEach(f=>{f.topics=f.topics||[];f.topics.forEach(t=>t.posts=t.posts||[])})});return d}
+async function load(){
+ if(DB){const r=await fetch(DB+"/forum.json?_="+Date.now());const j=await r.json();return norm(j||structuredClone(DEF))}
+ const s=localStorage.getItem("koca_local");return norm(s?JSON.parse(s):structuredClone(DEF))}
+async function save(d){
+ if(DB){const r=await fetch(DB+"/forum.json",{method:"PUT",body:JSON.stringify(d)});if(!r.ok)throw new Error("save")}
+ else localStorage.setItem("koca_local",JSON.stringify(d))}
+async function mutate(fn){
+ try{const d=await load();fn(d);await save(d);D=d}catch(e){alert("Не удалось сохранить. Проверь DB_URL и правила базы.");return}
+ render()}
+function myName(d){let n=localStorage.getItem("koca_n");if(!n){d.uc=(d.uc||0)+1;n=d.uc;localStorage.setItem("koca_n",n)}return "Пользователь "+n}
+const findF=(d,id)=>{for(const c of d.cats)for(const f of c.forums)if(f.id===id)return f};
+const findT=(f,id)=>f&&f.topics.find(t=>t.id===id);
+const cnt=f=>[f.topics.length,f.topics.reduce((s,t)=>s+t.posts.length,0)];
+function lastOf(f){let b=null;f.topics.forEach(t=>t.posts.forEach(p=>{if(!b||p.d>b.p.d)b={t,p}}));return b}
+const canWrite=f=>admin||!f.locked;
+
+function login(){const p=prompt("Пароль администратора:");if(p===null)return;
+ if(p===CONFIG.ADMIN_PASSWORD){admin=true;localStorage.setItem("koca_admin","1");render()}else alert("Неверный пароль")}
+function logout(){admin=false;localStorage.removeItem("koca_admin");render()}
+
+/* ===== действия админа ===== */
+const A={
+ addCat(){const t=prompt("Название категории:");if(t)mutate(d=>d.cats.push({id:uid(),title:t,forums:[]}))},
+ renCat(i){const t=prompt("Новое название:",D.cats[i].title);if(t)mutate(d=>d.cats[i].title=t)},
+ delCat(i){if(confirm("Удалить категорию со всем содержимым?"))mutate(d=>d.cats.splice(i,1))},
+ moveCat(i,k){mutate(d=>{const j=i+k;if(d.cats[j])[d.cats[i],d.cats[j]]=[d.cats[j],d.cats[i]]})},
+ addF(i){const t=prompt("Название раздела:");if(t)mutate(d=>d.cats[i].forums.push({id:uid(),name:t,icon:"📢",locked:false,topics:[]}))},
+ renF(id){const f=findF(D,id);const t=prompt("Новое название раздела:",f.name);if(t)mutate(d=>findF(d,id).name=t)},
+ lockF(id){mutate(d=>{const f=findF(d,id);f.locked=!f.locked})},
+ delF(id){if(confirm("Удалить раздел со всеми темами?"))mutate(d=>d.cats.forEach(c=>c.forums=c.forums.filter(f=>f.id!==id)))},
+ newTopic(fid){
+  const title=prompt("Заголовок темы:");if(!title)return;
+  const text=prompt("Текст первого сообщения:");if(!text)return;
+  mutate(d=>{const f=findF(d,fid);const a=admin?"Администратор":myName(d);
+   f.topics.unshift({id:uid(),title,badge:0,author:a,date:Date.now(),posts:[{a,t:text,d:Date.now()}]})})},
+ badge(fid,tid){mutate(d=>{const t=findT(findF(d,fid),tid);t.badge=((t.badge||0)+1)%3})},
+ delTopic(fid,tid){if(confirm("Удалить тему?"))mutate(d=>{const f=findF(d,fid);f.topics=f.topics.filter(t=>t.id!==tid)})},
+ editPost(fid,tid,i){const p=findT(findF(D,fid),tid).posts[i];const t=prompt("Изменить сообщение:",p.t);if(t)mutate(d=>findT(findF(d,fid),tid).posts[i].t=t)},
+ delPost(fid,tid,i){if(confirm("Удалить сообщение?"))mutate(d=>findT(findF(d,fid),tid).posts.splice(i,1))},
+ async reply(fid,tid){
+  const el=$("#rt"),text=el.value.trim();if(!text)return;
+  await mutate(d=>{const t=findT(findF(d,fid),tid);const a=admin?"Администратор":myName(d);t.posts.push({a,t:text,d:Date.now()})})}
+};
+
+/* ===== отображение ===== */
+function side(){
+ const people=new Set(),recent=[];
+ D.cats.forEach(c=>c.forums.forEach(f=>f.topics.forEach(t=>{recent.push({f,t,d:t.posts.length?t.posts[t.posts.length-1].d:t.date});t.posts.forEach(p=>people.add(p.a))})));
+ recent.sort((a,b)=>b.d-a.d);
+ const tp=recent.length,ps=recent.reduce((s,r)=>s+r.t.posts.length,0);
+ return `<div class="card side"><h2>Статистика</h2><div class="in">Тем: ${tp}<br>Сообщений: ${ps}<br>Авторов: ${people.size}</div></div>
+ <div class="card side"><h2>Рекомендуемый контент</h2>${recent.slice(0,5).map(r=>`<div class="rec"><a href="#t/${r.f.id}/${r.t.id}"><b>${esc(r.t.title)}</b></a><span>${esc(r.t.author)} · ${fmt(r.t.date)}<br>Ответы: ${r.t.posts.length-1}</span></div>`).join("")||'<div class="empty">Пока пусто</div>'}</div>`}
+
+function home(){
+ let h=`<h1>Форум онлайн-игры – KOCA PROJECT</h1>`;
+ D.cats.forEach((c,i)=>{
+  h+=`<div class="card"><h2>${esc(c.title)}${admin?` <span class="adm" onclick="A.renCat(${i})">✎ имя</span><span class="adm" onclick="A.moveCat(${i},-1)">↑</span><span class="adm" onclick="A.moveCat(${i},1)">↓</span><span class="adm" onclick="A.addF(${i})">+ раздел</span><span class="adm" style="color:#c00" onclick="A.delCat(${i})">✕</span>`:""}</h2>`;
+  if(!c.forums.length)h+=`<div class="empty">Нет разделов</div>`;
+  c.forums.forEach(f=>{const [t,m]=cnt(f),l=lastOf(f);
+   h+=`<div class="row"><div class="ic">${f.icon||"📢"}</div><div class="nm ${f.locked?"lock":""}"><a href="#f/${f.id}">${esc(f.name)}</a>${f.locked?"<small>🔒 Ответы закрыты</small>":""}
+   ${admin?`<small><span class="adm" style="margin:0" onclick="A.renF('${f.id}')">✎</span><span class="adm" onclick="A.lockF('${f.id}')">${f.locked?"🔓 разрешить ответы":"🔒 запретить ответы"}</span><span class="adm" style="color:#c00" onclick="A.delF('${f.id}')">✕</span></small>`:""}</div>
+   <div class="st"><small>Темы</small>${t}</div><div class="st"><small>Сообщения</small>${m}</div>
+   <div class="last">${l?`<span class="badge ${BADGES[l.t.badge||0][1]}">${BADGES[l.t.badge||0][0]}</span> ${esc(l.t.title)}<br>${fmt(l.p.d)} · ${esc(l.p.a)}`:"Нет"}</div></div>`});
+  h+="</div>"});
+ if(admin)h+=`<button class="btn" onclick="A.addCat()">+ Добавить категорию</button>`;
+ return h}
+
+function forumView(fid){
+ const f=findF(D,fid);if(!f)return"<div class='card'><div class='empty'>Раздел не найден</div></div>";
+ let h=`<div class="crumb"><a href="#">Форум</a> › ${esc(f.name)}</div><h1>${esc(f.name)}</h1><div class="card">
+ <div class="bar">${canWrite(f)?`<button class="btn" onclick="A.newTopic('${f.id}')">Создать тему</button>`:`<span style="color:#777">🔒 Создание тем и ответы в этом разделе закрыты</span>`}</div>`;
+ if(!f.topics.length)h+=`<div class="empty">Тем пока нет</div>`;
+ f.topics.slice().sort((a,b)=>(b.badge===1)-(a.badge===1)).forEach(t=>{
+  h+=`<div class="row"><div class="nm" style="font-size:16px"><span class="badge ${BADGES[t.badge||0][1]}">${BADGES[t.badge||0][0]}</span> <a href="#t/${f.id}/${t.id}">${esc(t.title)}</a><small>${esc(t.author)} · ${fmt(t.date)}</small>
+  ${admin?`<small><span class="adm" style="margin:0" onclick="A.badge('${f.id}','${t.id}')">сменить статус</span><span class="adm" style="color:#c00" onclick="A.delTopic('${f.id}','${t.id}')">✕ удалить</span></small>`:""}</div><div class="st"><small>Ответы</small>${t.posts.length-1}</div></div>`});
+ return h+"</div>"}
+
+function topicView(fid,tid){
+ const f=findF(D,fid),t=findT(f,tid);if(!t)return"<div class='card'><div class='empty'>Тема не найдена</div></div>";
+ let h=`<div class="crumb"><a href="#">Форум</a> › <a href="#f/${f.id}">${esc(f.name)}</a></div><h1><span class="badge ${BADGES[t.badge||0][1]}">${BADGES[t.badge||0][0]}</span> ${esc(t.title)}</h1><div class="card">`;
+ t.posts.forEach((p,i)=>{h+=`<div class="post"><div class="u">${esc(p.a)}<small>${fmt(p.d)}</small></div><div class="t">${esc(p.t)}${admin?`<div><span class="adm" style="margin:0" onclick="A.editPost('${f.id}','${t.id}',${i})">✎ изменить</span><span class="adm" style="color:#c00" onclick="A.delPost('${f.id}','${t.id}',${i})">✕ удалить</span></div>`:""}</div></div>`});
+ const ok=admin||(!f.locked&&t.badge!==2);
+ h+=ok?`<div class="form"><textarea id="rt" rows="4" placeholder="Ваш ответ..."></textarea><p><button class="btn" onclick="A.reply('${f.id}','${t.id}')">Ответить</button></p></div>`:`<div class="empty">🔒 Ответы запрещены</div>`;
+ return h+"</div>"}
+
+function render(){
+ if(!D)return;
+ const r=location.hash.slice(1).split("/");
+ const body=r[0]==="f"?forumView(r[1]):r[0]==="t"?topicView(r[1],r[2]):home();
+ $("#app").innerHTML=(admin?`<div class="adminbar">Режим администратора: всё, что ты меняешь, сохраняется сразу и видно всем посетителям</div>`:"")+
+ `<header><a href="#"><b>Форум</b></a><span>Пользователи</span><div class="sp"></div>${admin?`<span onclick="logout()">Выход (админ)</span>`:`<span onclick="login()">Вход</span>`}<span>🔍 Поиск</span></header>
+ <main><div class="col">${body}</div><aside>${side()}</aside></main>`}
+
+window.addEventListener("hashchange",()=>{render();scrollTo(0,0)});
+async function init(){try{D=await load()}catch(e){D=norm(structuredClone(DEF));alert("Не удалось загрузить базу. Проверь DB_URL.")}render()}
+init();
+setInterval(async()=>{const ta=$("#rt");if(ta&&ta.value)return;try{D=await load();render()}catch(e){}},30000);
+</script>
+</body>
+</html>
