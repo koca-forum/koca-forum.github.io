@@ -27,7 +27,7 @@ h1{font-weight:400;font-size:26px;margin:20px 0 22px}
 .st small{display:block;font-size:11px;color:#777}
 .last{width:230px;font-size:13px;color:#555;overflow:hidden}
 .badge{display:inline-block;color:#fff;font-weight:700;font-size:12px;padding:1px 5px;border-radius:3px;background:green}
-.b2{background:#0000e0}.b3{background:#b00}
+.b2{background:#0000e0}.b4{background:green}.b3{background:#b00}
 .adm{font-size:12px;color:#06c;margin-left:6px;cursor:pointer;font-weight:400}
 .btn{background:#2a6ebb;color:#fff;border:0;padding:9px 16px;border-radius:4px;cursor:pointer;font-size:14px}
 .btn.g{background:#ddd;color:#222}
@@ -46,6 +46,11 @@ textarea,input{width:100%;font:inherit;padding:10px;border:1px solid #ccc;border
 .rec span{color:#777;font-size:13px}
 .adminbar{background:#fff3cd;padding:8px 14px;text-align:center;font-size:14px}
 .empty{padding:22px;color:#777}
+.av{width:49px;height:49px;border-radius:50%;background:linear-gradient(135deg,#1aa7d8,#0b7fc0);color:#fff;font-weight:700;font-size:22px;display:flex;align-items:center;justify-content:center;flex:none}
+.post .u{text-align:center}
+.post .u .av{width:90px;height:90px;font-size:40px;margin:0 auto 8px}
+.role{display:inline-block;background:green;color:#fff;font-size:12px;padding:3px 14px;margin-top:6px;border-radius:2px}
+.card.sub .row .nm{font-size:18px}
 @media(max-width:850px){main{flex-direction:column}aside{width:100%}.st,.last{display:none}.post{flex-direction:column;gap:6px}.post .u{width:auto}}
 </style>
 </head>
@@ -80,7 +85,7 @@ const DEF={uc:0,cats:[
  {id:"o2",name:"Курилка",icon:"📢",locked:false,topics:[]}]},
 {id:"c6",title:"Государственные организации",forums:["Законодательство","Правительство","Федеральная служба безопасности","Федеральная служба исполнения наказаний","Полиция","Единая служба спасения","Воинская часть","Нижегородский областной суд"].map((n,i)=>({id:"g"+i,name:n,icon:"📢",locked:false,topics:[]}))}
 ]};
-const BADGES=[["ОТКРЫТО",""],["ЗАКРЕПЛЕНО","b2"],["ЗАКРЫТО","b3"]]; // badge: 0 открыто,1 закреплено,2 закрыто
+const BADGES=[["ОТКРЫТО",""],["ЗАКРЕПЛЕНО","b2"],["ЗАКРЫТО","b3"],["ИНФОРМАЦИЯ","b4"]]; // badge: 0 открыто,1 закреплено,2 закрыто
 const DB=CONFIG.DB_URL.replace(/\/$/,"");
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -89,7 +94,8 @@ const fmt=t=>new Date(t).toLocaleString("ru",{day:"numeric",month:"short",year:"
 let D=null, admin=localStorage.getItem("koca_admin")==="1";
 
 function norm(d){d=d||{};d.uc=d.uc||0;d.cats=d.cats||[];
- d.cats.forEach(c=>{c.forums=c.forums||[];c.forums.forEach(f=>{f.topics=f.topics||[];f.topics.forEach(t=>t.posts=t.posts||[])})});return d}
+ const nf=f=>{f.topics=f.topics||[];f.subs=f.subs||[];f.topics.forEach(t=>t.posts=t.posts||[]);f.subs.forEach(nf)};
+ d.cats.forEach(c=>{c.forums=c.forums||[];c.forums.forEach(nf)});return d}
 async function load(){
  if(DB){const r=await fetch(DB+"/forum.json?_="+Date.now());const j=await r.json();return norm(j||structuredClone(DEF))}
  const s=localStorage.getItem("koca_local");return norm(s?JSON.parse(s):structuredClone(DEF))}
@@ -100,10 +106,14 @@ async function mutate(fn){
  try{const d=await load();fn(d);await save(d);D=d}catch(e){alert("Не удалось сохранить. Проверь DB_URL и правила базы.");return}
  render()}
 function myName(d){let n=localStorage.getItem("koca_n");if(!n){d.uc=(d.uc||0)+1;n=d.uc;localStorage.setItem("koca_n",n)}return "Пользователь "+n}
-const findF=(d,id)=>{for(const c of d.cats)for(const f of c.forums)if(f.id===id)return f};
+function walk(fs,cb){fs.forEach(f=>{cb(f);walk(f.subs||[],cb)})}
+const allForums=d=>{const r=[];d.cats.forEach(c=>walk(c.forums,f=>r.push(f)));return r};
+const findF=(d,id)=>allForums(d).find(f=>f.id===id);
+function pathF(d,id){function rec(fs,ch){for(const f of fs){const n=ch.concat(f);if(f.id===id)return n;const r=rec(f.subs||[],n);if(r)return r}}
+ for(const c of d.cats){const r=rec(c.forums,[]);if(r)return{cat:c,chain:r}}}
 const findT=(f,id)=>f&&f.topics.find(t=>t.id===id);
-const cnt=f=>[f.topics.length,f.topics.reduce((s,t)=>s+t.posts.length,0)];
-function lastOf(f){let b=null;f.topics.forEach(t=>t.posts.forEach(p=>{if(!b||p.d>b.p.d)b={t,p}}));return b}
+const cnt=f=>{let t=f.topics.length,m=f.topics.reduce((s,x)=>s+x.posts.length,0);(f.subs||[]).forEach(g=>{const[a,b]=cnt(g);t+=a;m+=b});return[t,m]};
+function lastOf(f){let b=null;const chk=g=>{g.topics.forEach(t=>t.posts.forEach(p=>{if(!b||p.d>b.p.d)b={t,p}}));(g.subs||[]).forEach(chk)};chk(f);return b}
 const canWrite=f=>admin||!f.locked;
 
 function login(){const p=prompt("Пароль администратора:");if(p===null)return;
@@ -116,16 +126,17 @@ const A={
  renCat(i){const t=prompt("Новое название:",D.cats[i].title);if(t)mutate(d=>d.cats[i].title=t)},
  delCat(i){if(confirm("Удалить категорию со всем содержимым?"))mutate(d=>d.cats.splice(i,1))},
  moveCat(i,k){mutate(d=>{const j=i+k;if(d.cats[j])[d.cats[i],d.cats[j]]=[d.cats[j],d.cats[i]]})},
- addF(i){const t=prompt("Название раздела:");if(t)mutate(d=>d.cats[i].forums.push({id:uid(),name:t,icon:"📢",locked:false,topics:[]}))},
+ addSub(pid){const t=prompt("Название нового раздела внутри этого раздела:");if(t)mutate(d=>findF(d,pid).subs.push({id:uid(),name:t,icon:"📢",locked:false,topics:[],subs:[]}))},
+ addF(i){const t=prompt("Название раздела:");if(t)mutate(d=>d.cats[i].forums.push({id:uid(),name:t,icon:"📢",locked:false,topics:[],subs:[]}))},
  renF(id){const f=findF(D,id);const t=prompt("Новое название раздела:",f.name);if(t)mutate(d=>findF(d,id).name=t)},
  lockF(id){mutate(d=>{const f=findF(d,id);f.locked=!f.locked})},
- delF(id){if(confirm("Удалить раздел со всеми темами?"))mutate(d=>d.cats.forEach(c=>c.forums=c.forums.filter(f=>f.id!==id)))},
+ delF(id){if(confirm("Удалить раздел со всеми подразделами и темами?"))mutate(d=>{const rm=fs=>{for(let i=fs.length-1;i>=0;i--){if(fs[i].id===id)fs.splice(i,1);else rm(fs[i].subs||[])}};d.cats.forEach(c=>rm(c.forums))})},
  newTopic(fid){
   const title=prompt("Заголовок темы:");if(!title)return;
   const text=prompt("Текст первого сообщения:");if(!text)return;
   mutate(d=>{const f=findF(d,fid);const a=admin?"Администратор":myName(d);
    f.topics.unshift({id:uid(),title,badge:0,author:a,date:Date.now(),posts:[{a,t:text,d:Date.now()}]})})},
- badge(fid,tid){mutate(d=>{const t=findT(findF(d,fid),tid);t.badge=((t.badge||0)+1)%3})},
+ badge(fid,tid){mutate(d=>{const t=findT(findF(d,fid),tid);t.badge=((t.badge||0)+1)%4})},
  delTopic(fid,tid){if(confirm("Удалить тему?"))mutate(d=>{const f=findF(d,fid);f.topics=f.topics.filter(t=>t.id!==tid)})},
  editPost(fid,tid,i){const p=findT(findF(D,fid),tid).posts[i];const t=prompt("Изменить сообщение:",p.t);if(t)mutate(d=>findT(findF(d,fid),tid).posts[i].t=t)},
  delPost(fid,tid,i){if(confirm("Удалить сообщение?"))mutate(d=>findT(findF(d,fid),tid).posts.splice(i,1))},
@@ -137,40 +148,44 @@ const A={
 /* ===== отображение ===== */
 function side(){
  const people=new Set(),recent=[];
- D.cats.forEach(c=>c.forums.forEach(f=>f.topics.forEach(t=>{recent.push({f,t,d:t.posts.length?t.posts[t.posts.length-1].d:t.date});t.posts.forEach(p=>people.add(p.a))})));
+ allForums(D).forEach(f=>f.topics.forEach(t=>{recent.push({f,t,d:t.posts.length?t.posts[t.posts.length-1].d:t.date});t.posts.forEach(p=>people.add(p.a))}));
  recent.sort((a,b)=>b.d-a.d);
  const tp=recent.length,ps=recent.reduce((s,r)=>s+r.t.posts.length,0);
  return `<div class="card side"><h2>Статистика</h2><div class="in">Тем: ${tp}<br>Сообщений: ${ps}<br>Авторов: ${people.size}</div></div>
  <div class="card side"><h2>Рекомендуемый контент</h2>${recent.slice(0,5).map(r=>`<div class="rec"><a href="#t/${r.f.id}/${r.t.id}"><b>${esc(r.t.title)}</b></a><span>${esc(r.t.author)} · ${fmt(r.t.date)}<br>Ответы: ${r.t.posts.length-1}</span></div>`).join("")||'<div class="empty">Пока пусто</div>'}</div>`}
+
+function rowF(f){const [t,m]=cnt(f),l=lastOf(f);
+ return `<div class="row"><div class="ic">${f.icon||"📢"}</div><div class="nm ${f.locked?"lock":""}"><a href="#f/${f.id}">${esc(f.name)}</a>${f.subs&&f.subs.length?`<small>Подразделы ▾ (${f.subs.length})</small>`:""}${f.locked?"<small>🔒 Ответы закрыты</small>":""}
+ ${admin?`<small><span class="adm" style="margin:0" onclick="A.renF('${f.id}')">✎</span><span class="adm" onclick="A.lockF('${f.id}')">${f.locked?"🔓 разрешить ответы":"🔒 запретить ответы"}</span><span class="adm" onclick="A.addSub('${f.id}')">+ подраздел</span><span class="adm" style="color:#c00" onclick="A.delF('${f.id}')">✕</span></small>`:""}</div>
+ <div class="st"><small>Темы</small>${t}</div><div class="st"><small>Сообщения</small>${m}</div>
+ <div class="last">${l?`<span class="badge ${BADGES[l.t.badge||0][1]}">${BADGES[l.t.badge||0][0]}</span> ${esc(l.t.title)}<br>${fmt(l.p.d)} · ${esc(l.p.a)}`:"Нет"}</div></div>`}
+function crumbs(f,last){const p=pathF(D,f.id);return `<div class="crumb"><a href="#">Форум</a> › ${esc(p.cat.title)} › ${p.chain.map((x,i)=>i===p.chain.length-1&&!last?`<b>${esc(x.name)}</b>`:`<a href="#f/${x.id}">${esc(x.name)}</a>`).join(" › ")}</div>`}
 
 function home(){
  let h=`<h1>Форум онлайн-игры – KOCA PROJECT</h1>`;
  D.cats.forEach((c,i)=>{
   h+=`<div class="card"><h2>${esc(c.title)}${admin?` <span class="adm" onclick="A.renCat(${i})">✎ имя</span><span class="adm" onclick="A.moveCat(${i},-1)">↑</span><span class="adm" onclick="A.moveCat(${i},1)">↓</span><span class="adm" onclick="A.addF(${i})">+ раздел</span><span class="adm" style="color:#c00" onclick="A.delCat(${i})">✕</span>`:""}</h2>`;
   if(!c.forums.length)h+=`<div class="empty">Нет разделов</div>`;
-  c.forums.forEach(f=>{const [t,m]=cnt(f),l=lastOf(f);
-   h+=`<div class="row"><div class="ic">${f.icon||"📢"}</div><div class="nm ${f.locked?"lock":""}"><a href="#f/${f.id}">${esc(f.name)}</a>${f.locked?"<small>🔒 Ответы закрыты</small>":""}
-   ${admin?`<small><span class="adm" style="margin:0" onclick="A.renF('${f.id}')">✎</span><span class="adm" onclick="A.lockF('${f.id}')">${f.locked?"🔓 разрешить ответы":"🔒 запретить ответы"}</span><span class="adm" style="color:#c00" onclick="A.delF('${f.id}')">✕</span></small>`:""}</div>
-   <div class="st"><small>Темы</small>${t}</div><div class="st"><small>Сообщения</small>${m}</div>
-   <div class="last">${l?`<span class="badge ${BADGES[l.t.badge||0][1]}">${BADGES[l.t.badge||0][0]}</span> ${esc(l.t.title)}<br>${fmt(l.p.d)} · ${esc(l.p.a)}`:"Нет"}</div></div>`});
+  c.forums.forEach(f=>h+=rowF(f));
   h+="</div>"});
  if(admin)h+=`<button class="btn" onclick="A.addCat()">+ Добавить категорию</button>`;
  return h}
 
 function forumView(fid){
  const f=findF(D,fid);if(!f)return"<div class='card'><div class='empty'>Раздел не найден</div></div>";
- let h=`<div class="crumb"><a href="#">Форум</a> › ${esc(f.name)}</div><h1>${esc(f.name)}</h1><div class="card">
- <div class="bar">${canWrite(f)?`<button class="btn" onclick="A.newTopic('${f.id}')">Создать тему</button>`:`<span style="color:#777">🔒 Создание тем и ответы в этом разделе закрыты</span>`}</div>`;
+ let h=crumbs(f)+`<h1>${esc(f.name)}</h1>`;
+ if(f.subs.length)h+=`<div class="card sub">${f.subs.map(rowF).join("")}</div>`;
+ h+=`<div class="card"><div class="bar">${canWrite(f)?`<button class="btn" onclick="A.newTopic('${f.id}')">Создать тему</button>`:`<span style="color:#777">🔒 Создание тем и ответы в этом разделе закрыты</span>`}${admin?`<button class="btn g" onclick="A.addSub('${f.id}')">+ Создать раздел</button>`:""}</div>`;
  if(!f.topics.length)h+=`<div class="empty">Тем пока нет</div>`;
  f.topics.slice().sort((a,b)=>(b.badge===1)-(a.badge===1)).forEach(t=>{
-  h+=`<div class="row"><div class="nm" style="font-size:16px"><span class="badge ${BADGES[t.badge||0][1]}">${BADGES[t.badge||0][0]}</span> <a href="#t/${f.id}/${t.id}">${esc(t.title)}</a><small>${esc(t.author)} · ${fmt(t.date)}</small>
+  h+=`<div class="row"><div class="av">${esc((t.author||"?")[0])}</div><div class="nm" style="font-size:16px"><span class="badge ${BADGES[t.badge||0][1]}">${BADGES[t.badge||0][0]}</span> <a href="#t/${f.id}/${t.id}">${esc(t.title)}</a><small>${esc(t.author)} · ${fmt(t.date)}</small>
   ${admin?`<small><span class="adm" style="margin:0" onclick="A.badge('${f.id}','${t.id}')">сменить статус</span><span class="adm" style="color:#c00" onclick="A.delTopic('${f.id}','${t.id}')">✕ удалить</span></small>`:""}</div><div class="st"><small>Ответы</small>${t.posts.length-1}</div></div>`});
  return h+"</div>"}
 
 function topicView(fid,tid){
  const f=findF(D,fid),t=findT(f,tid);if(!t)return"<div class='card'><div class='empty'>Тема не найдена</div></div>";
- let h=`<div class="crumb"><a href="#">Форум</a> › <a href="#f/${f.id}">${esc(f.name)}</a></div><h1><span class="badge ${BADGES[t.badge||0][1]}">${BADGES[t.badge||0][0]}</span> ${esc(t.title)}</h1><div class="card">`;
- t.posts.forEach((p,i)=>{h+=`<div class="post"><div class="u">${esc(p.a)}<small>${fmt(p.d)}</small></div><div class="t">${esc(p.t)}${admin?`<div><span class="adm" style="margin:0" onclick="A.editPost('${f.id}','${t.id}',${i})">✎ изменить</span><span class="adm" style="color:#c00" onclick="A.delPost('${f.id}','${t.id}',${i})">✕ удалить</span></div>`:""}</div></div>`});
+ let h=crumbs(f,true)+`<h1><span class="badge ${BADGES[t.badge||0][1]}">${BADGES[t.badge||0][0]}</span> ${esc(t.title)}</h1><div class="card">`;
+ t.posts.forEach((p,i)=>{h+=`<div class="post"><div class="u"><div class="av">${esc((p.a||"?")[0])}</div>${esc(p.a)}${p.a==="Администратор"?'<br><span class="role">Администратор</span>':""}<small>${fmt(p.d)}</small></div><div class="t">${esc(p.t)}${admin?`<div><span class="adm" style="margin:0" onclick="A.editPost('${f.id}','${t.id}',${i})">✎ изменить</span><span class="adm" style="color:#c00" onclick="A.delPost('${f.id}','${t.id}',${i})">✕ удалить</span></div>`:""}</div></div>`});
  const ok=admin||(!f.locked&&t.badge!==2);
  h+=ok?`<div class="form"><textarea id="rt" rows="4" placeholder="Ваш ответ..."></textarea><p><button class="btn" onclick="A.reply('${f.id}','${t.id}')">Ответить</button></p></div>`:`<div class="empty">🔒 Ответы запрещены</div>`;
  return h+"</div>"}
